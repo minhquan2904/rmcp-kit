@@ -18,7 +18,7 @@ and tests. Your server writes its tools; the kit does the rest.
 - [Configuration](#configuration)
 - [Benchmarks](#benchmarks)
 - [Project layout](#project-layout)
-- [Contributing](#contributing) · [Security](#security) · [License](#license)
+- [Changelog](CHANGELOG.md) · [Contributing](#contributing) · [Security](#security) · [License](#license)
 
 ## Highlights
 
