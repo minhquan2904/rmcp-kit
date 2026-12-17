@@ -1,0 +1,35 @@
+[package]
+name = "rmcp-kit"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+rmcp = { workspace = true }
+axum = { workspace = true }
+tokio = { workspace = true, features = ["sync"] }
+tokio-util = { workspace = true }
+tower = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+subtle = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+sha2 = { workspace = true }
+regex = { workspace = true }
+time = { workspace = true }
+
+[features]
+# Bat client cua rmcp chi cho test in-process. Binary that khong bat.
+testing = ["rmcp/client"]
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+rmcp-kit = { path = ".", features = ["testing"] }
+tempfile = { workspace = true }
+tokio = { workspace = true, features = ["macros"] }

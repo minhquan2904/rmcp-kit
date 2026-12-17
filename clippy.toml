@@ -1,0 +1,5 @@
+# Method (impl -> fn) long toi da 2 tang for/if; ham tu do 3 tang. Sau hon: tach ham, let-else, iterator.
+excessive-nesting-threshold = 4
+# Test duoc dung unwrap/expect (unwrap_used chi chan code production).
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true

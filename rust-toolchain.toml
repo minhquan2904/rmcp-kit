@@ -1,0 +1,5 @@
+[toolchain]
+channel = "1.96"
+components = ["clippy", "rustfmt"]
+# Dockerfile build --target musl: rustup cai toolchain theo file nay (khong dung toolchain san cua image), nen target phai khai o day.
+targets = ["x86_64-unknown-linux-musl"]

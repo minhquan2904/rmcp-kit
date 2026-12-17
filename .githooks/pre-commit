@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Chan som luat repo ma clippy khong co.
+# Bat 1 lan moi clone: git config core.hooksPath .githooks
+set -uo pipefail
+
+staged="$(git diff --cached --name-only --diff-filter=ACM -- '*.rs')"
+[[ -z "$staged" ]] && exit 0
+
+# Cam else if: chi xet dong THEM trong file .rs da stage.
+added="$(git diff --cached -U0 -- '*.rs' | grep -E '^\+' | grep -vE '^\+\+\+' \
+  | grep -nE '\belse[[:space:]]+if\b' || true)"
+if [[ -n "$added" ]]; then
+  echo "pre-commit: cam 'else if' (dung match / return som):" >&2
+  echo "$added" >&2
+  exit 1
+fi
+
+cargo fmt --all --check >/dev/null 2>&1 || {
+  echo "pre-commit: cargo fmt --all --check fail — chay cargo fmt --all" >&2
+  exit 1
+}
