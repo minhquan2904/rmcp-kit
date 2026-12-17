@@ -1,0 +1,34 @@
+[package]
+name = "jira-mcp"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[[bin]]
+name = "jira-mcp"
+path = "src/main.rs"
+
+[dependencies]
+rmcp-kit = { workspace = true }
+rmcp = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+schemars = { workspace = true }
+tokio = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+reqwest = { workspace = true }
+regex = { workspace = true }
+
+[dev-dependencies]
+rmcp-kit = { workspace = true, features = ["testing"] }
+axum = { workspace = true }
+tokio = { workspace = true, features = ["macros"] }
+tokio-util.workspace = true
+tower.workspace = true
+tracing-subscriber.workspace = true
+
+[lints]
+workspace = true

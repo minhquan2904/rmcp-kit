@@ -3,6 +3,7 @@ resolver = "2"
 members = [
   "crates/rmcp-kit",
   "servers/runbook-mcp",
+  "servers/jira-mcp",
 ]
 
 [workspace.package]
@@ -24,6 +25,8 @@ serde_json = "1"
 anyhow = "1"
 subtle = "2"
 sha2 = "0.11"
+# TLS dung provider ring (aws-lc-rs can cmake).
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls-webpki-roots"] }
 regex = "1"
 time = { version = "0.3", features = ["parsing", "formatting", "macros"] }
 tracing = "0.1"
