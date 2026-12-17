@@ -54,24 +54,26 @@ pub fn finish<T: serde::Serialize, E: crate::ToolFailure>(
     Ok(res)
 }
 
-/// Skeleton chung cho một tool handler: pre (bấm `Instant::now()`, tính caller từ ctx) ->
-/// execute (await `work`) -> post (`finish`: log + observe + map lỗi serialization).
-/// Dùng như `call("tên_tool", &ctx, &detail, async { ... }).await`.
-pub async fn call<T, E, F>(
-    tool: &str,
+/// Generic skeleton for a tool handler: pre (start timer, resolve caller from ctx) ->
+/// execute (await `work`) -> post (`finish`: log + observe + map serialization errors).
+/// Use as `call("tool_name", &ctx, &detail, async { ... }).await`.
+/// Parameters: Q = tool name, U = unit of work (future), A = answer payload, N = non-success (error).
+pub async fn call<Q, U, A, N>(
+    tool: &Q,
     ctx: &rmcp::service::RequestContext<rmcp::RoleServer>,
     detail: &str,
-    work: F,
+    work: U,
 ) -> Result<rmcp::model::CallToolResult, rmcp::ErrorData>
 where
-    T: serde::Serialize,
-    E: crate::ToolFailure,
-    F: Future<Output = Result<T, E>>,
+    Q: AsRef<str> + ?Sized,
+    U: Future<Output = Result<A, N>>,
+    A: serde::Serialize,
+    N: crate::ToolFailure,
 {
     let started = std::time::Instant::now();
     let caller = crate::auth::caller_from(ctx);
     let r = work.await;
-    finish(tool, &caller, started, detail, r)
+    finish(tool.as_ref(), &caller, started, detail, r)
 }
 
 #[cfg(test)]

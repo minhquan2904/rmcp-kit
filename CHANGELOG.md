@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-17
+
+### Changed
+
+- Clearer generic parameter names on `telemetry::call`; no behaviour change.
+
 ## [1.0.0] - 2026-12-17
 
 First public release.
@@ -27,4 +33,5 @@ First public release.
 - One Dockerfile for any server (static musl binary on distroless).
 - Dual license: MIT OR Apache-2.0.
 
+[1.0.1]: https://github.com/minhquan2904/rmcp-kit/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/minhquan2904/rmcp-kit/releases/tag/v1.0.0
